@@ -1,0 +1,826 @@
+ShockPulseOpenPI - JVM Agent: HISTORIAN02 (proposed, following the KNMI example)
+SQL Connector V2
+Max results per request 5 (copied from the KNMI example)
+
+Confirm port 1433 on SQL2022.twence.local and verify that the JVM
+agent trusts its SQL Server certificate. Configure a dedicated SQL identity
+with SELECT on openpi.vSeeqSample and supply its password through Seeq secrets.
+Replace the connection placeholders before activating this data source.
+
+SQL view contract for this example
+  Database: ShockPulseOpenPI
+  View: openpi.vSeeqSample
+  Filter column: OpenPiChannelUuid (uniqueidentifier)
+  Result columns: SampleTimeUtc (datetime2 in UTC), SampleValue (numeric)
+  Expose only samples approved for analytics. Resolve future-dated samples
+  and duplicate timestamps before connecting production signals.
+
+All 20 signals use discrete interpolation to show the recorded points.
+The source unit SP/d is recorded in the daily signal descriptions. Map it
+to a verified Seeq unit before setting Value Unit Of Measure.
+Use a populated test channel to check timestamp and value read-back first.
+
+Additional configuration:
+
+{
+  "PreCachingIntervalMinutes": null,
+  "PreCachingEnabled": false,
+  "PreCachingFallbackStartOffsetMinutes": null,
+  "QueryDefinitions": [
+    {
+      "Name": "OpenPi-74b54ae2-6523-398e-f1af-c85fc1f2a65f",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = '74b54ae2-6523-398e-f1af-c85fc1f2a65f'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L1_P2_V_E_L_22100_EG10XL_Successful cycles [-]"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi successful-cycle counter"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-40abd271-d2f6-6f76-acc2-8280ccb5fafb",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = '40abd271-d2f6-6f76-acc2-8280ccb5fafb'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L1_P4_H_SH2_L_25400_EG10XL_Successful cycles [-]"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi successful-cycle counter"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-69f92ab7-8757-cc4c-8749-f86c423b6eb5",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = '69f92ab7-8757-cc4c-8749-f86c423b6eb5'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L1_P3_V_E_R_22100_EG10XL_Successful cycles [-]"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi successful-cycle counter"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-ea382a46-126e-5f35-8d3c-73de4454b014",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = 'ea382a46-126e-5f35-8d3c-73de4454b014'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L1_P3_V_E_L_22100_EG10XL_Successful cycles [-]"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi successful-cycle counter"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-7ebc6254-70f7-7ab6-a75f-b5c657f7ef9d",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = '7ebc6254-70f7-7ab6-a75f-b5c657f7ef9d'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L1_P4_H_SH2_R_28000_EG10XL_Successful cycles [-]"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi successful-cycle counter"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-bfe26639-3ef8-012e-4c59-69cf331f687e",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = 'bfe26639-3ef8-012e-4c59-69cf331f687e'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L2_P2_V_E_R_22100_EG10XL_Successful cycles [-]"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi successful-cycle counter"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-4ef249bb-7f9f-d077-6bd3-8a9b0e2e999d",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = '4ef249bb-7f9f-d077-6bd3-8a9b0e2e999d'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L2_P3_V_E_R_22100_EG10XL_Successful cycles [-]"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi successful-cycle counter"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-2787b608-61a2-f3a4-5eca-f86ebbd971ff",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = '2787b608-61a2-f3a4-5eca-f86ebbd971ff'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L2_P3_V_E_L_22100_EG10XL_Successful cycles [-]"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi successful-cycle counter"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-068fc618-47ba-3460-9dcc-0413c364bbcb",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = '068fc618-47ba-3460-9dcc-0413c364bbcb'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L2_P4_H_SH2_R_25400_EG10XL_Successful cycles [-]"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi successful-cycle counter"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-f31f22e0-7639-6e44-c682-c5e62b2e09e6",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = 'f31f22e0-7639-6e44-c682-c5e62b2e09e6'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L2_P4_H_SH2_L_28000_EG10XL_Successful cycles [-]"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi successful-cycle counter"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-cf007d5a-a640-18e7-e406-b363e8d7a50f",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = 'cf007d5a-a640-18e7-e406-b363e8d7a50f'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L1_P2_V_E_L_22100_EG10XL_SP/d"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi daily Shock Pulse value (SP/d)"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-dd0b4bc3-d365-e53c-767c-dd544570d9d0",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = 'dd0b4bc3-d365-e53c-767c-dd544570d9d0'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L1_P3_V_E_L_22100_EG10XL_SP/d"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi daily Shock Pulse value (SP/d)"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-0d03e595-6312-ada3-1229-a9e5e01f82cc",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = '0d03e595-6312-ada3-1229-a9e5e01f82cc'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L1_P3_V_E_R_22100_EG10XL_SP/d"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi daily Shock Pulse value (SP/d)"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-11699451-819b-606c-a759-f2263b80c03d",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = '11699451-819b-606c-a759-f2263b80c03d'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L1_P4_H_SH2_L_25400_EG10XL_SP/d"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi daily Shock Pulse value (SP/d)"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-623aaffb-90cc-57a2-7746-57ffe086a4ba",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = '623aaffb-90cc-57a2-7746-57ffe086a4ba'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L1_P4_H_SH2_R_28000_EG10XL_SP/d"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi daily Shock Pulse value (SP/d)"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-d3d89868-dd7f-184c-f79e-09bf5c668885",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = 'd3d89868-dd7f-184c-f79e-09bf5c668885'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L2_P2_V_E_R_22100_EG10XL_SP/d"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi daily Shock Pulse value (SP/d)"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-b0d54923-5854-f948-4f20-180048e19588",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = 'b0d54923-5854-f948-4f20-180048e19588'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L2_P3_V_E_R_22100_EG10XL_SP/d"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi daily Shock Pulse value (SP/d)"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-ab5556e3-08e4-47ef-c892-6dfb6aed5799",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = 'ab5556e3-08e4-47ef-c892-6dfb6aed5799'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L2_P3_V_E_L_22100_EG10XL_SP/d"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi daily Shock Pulse value (SP/d)"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-37a91cb3-1124-b1e4-b468-63773dee67a4",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = '37a91cb3-1124-b1e4-b468-63773dee67a4'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L2_P4_H_SH2_R_25400_EG10XL_SP/d"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi daily Shock Pulse value (SP/d)"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    },
+    {
+      "Name": "OpenPi-e6dcdadf-20a6-8439-699b-82bca9ea48b4",
+      "Type": "SIGNAL",
+      "Sql": "SELECT [SampleTimeUtc], [SampleValue] FROM [ShockPulseOpenPI].[openpi].[vSeeqSample] WHERE [OpenPiChannelUuid] = 'e6dcdadf-20a6-8439-699b-82bca9ea48b4'",
+      "Enabled": true,
+      "EpochTimeUnits": null,
+      "TestMode": false,
+      "TestQueriesDuringSync": true,
+      "InProgressCapsulesEnabled": false,
+      "Variables": null,
+      "Properties": [
+        {
+          "Name": "Name",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "000075_L2_P4_H_SH2_L_28000_EG10XL_SP/d"
+        },
+        {
+          "Name": "Interpolation Method",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "discrete"
+        },
+        {
+          "Name": "Maximum Interpolation",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "1day"
+        },
+        {
+          "Name": "Description",
+          "Sql": null,
+          "Uom": "string",
+          "Value": "OpenPi daily Shock Pulse value (SP/d)"
+        }
+      ],
+      "CapsuleProperties": null,
+      "RecentCapsuleLookaheadSeconds": 0
+    }
+  ],
+  "QueryDefinitionExpansionLimit": 1000000,
+  "Type": "MSSQLSERVER",
+  "Hostname": "SQL2022.twence.local",
+  "Port": 1433,
+  "DatabaseName": "ShockPulseOpenPI",
+  "Username": "<SEEQ_READ_ONLY_SQL_LOGIN>",
+  "Password": "<SET_VIA_SEEQ_SECRETS>",
+  "InitialSql": null,
+  "TimeZone": "UTC",
+  "PrintRows": false,
+  "UseWindowsAuth": false,
+  "SqlFetchBatchSize": 100000,
+  "JdbcConnectionStringOverride": null,
+  "JdbcProperties": null,
+  "TrustServerCertificate": false
+}

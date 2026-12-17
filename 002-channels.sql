@@ -1,0 +1,22 @@
+USE ShockPulseOpenPI;
+INSERT openpi.Channel(OpenPiChannelUuid,ChannelName,SeriesType,SourceUnit) VALUES
+('74b54ae2-6523-398e-f1af-c85fc1f2a65f',N'000075_L1_P2_V_E_L_22100_EG10XL_Successful cycles [-]','raw',N'-'),
+('40abd271-d2f6-6f76-acc2-8280ccb5fafb',N'000075_L1_P4_H_SH2_L_25400_EG10XL_Successful cycles [-]','raw',N'-'),
+('69f92ab7-8757-cc4c-8749-f86c423b6eb5',N'000075_L1_P3_V_E_R_22100_EG10XL_Successful cycles [-]','raw',N'-'),
+('ea382a46-126e-5f35-8d3c-73de4454b014',N'000075_L1_P3_V_E_L_22100_EG10XL_Successful cycles [-]','raw',N'-'),
+('7ebc6254-70f7-7ab6-a75f-b5c657f7ef9d',N'000075_L1_P4_H_SH2_R_28000_EG10XL_Successful cycles [-]','raw',N'-'),
+('bfe26639-3ef8-012e-4c59-69cf331f687e',N'000075_L2_P2_V_E_R_22100_EG10XL_Successful cycles [-]','raw',N'-'),
+('4ef249bb-7f9f-d077-6bd3-8a9b0e2e999d',N'000075_L2_P3_V_E_R_22100_EG10XL_Successful cycles [-]','raw',N'-'),
+('2787b608-61a2-f3a4-5eca-f86ebbd971ff',N'000075_L2_P3_V_E_L_22100_EG10XL_Successful cycles [-]','raw',N'-'),
+('068fc618-47ba-3460-9dcc-0413c364bbcb',N'000075_L2_P4_H_SH2_R_25400_EG10XL_Successful cycles [-]','raw',N'-'),
+('f31f22e0-7639-6e44-c682-c5e62b2e09e6',N'000075_L2_P4_H_SH2_L_28000_EG10XL_Successful cycles [-]','raw',N'-'),
+('cf007d5a-a640-18e7-e406-b363e8d7a50f',N'000075_L1_P2_V_E_L_22100_EG10XL_SP/d','regular',N'SP/d'),
+('dd0b4bc3-d365-e53c-767c-dd544570d9d0',N'000075_L1_P3_V_E_L_22100_EG10XL_SP/d','regular',N'SP/d'),
+('0d03e595-6312-ada3-1229-a9e5e01f82cc',N'000075_L1_P3_V_E_R_22100_EG10XL_SP/d','regular',N'SP/d'),
+('11699451-819b-606c-a759-f2263b80c03d',N'000075_L1_P4_H_SH2_L_25400_EG10XL_SP/d','regular',N'SP/d'),
+('623aaffb-90cc-57a2-7746-57ffe086a4ba',N'000075_L1_P4_H_SH2_R_28000_EG10XL_SP/d','regular',N'SP/d'),
+('d3d89868-dd7f-184c-f79e-09bf5c668885',N'000075_L2_P2_V_E_R_22100_EG10XL_SP/d','regular',N'SP/d'),
+('b0d54923-5854-f948-4f20-180048e19588',N'000075_L2_P3_V_E_R_22100_EG10XL_SP/d','regular',N'SP/d'),
+('ab5556e3-08e4-47ef-c892-6dfb6aed5799',N'000075_L2_P3_V_E_L_22100_EG10XL_SP/d','regular',N'SP/d'),
+('37a91cb3-1124-b1e4-b468-63773dee67a4',N'000075_L2_P4_H_SH2_R_25400_EG10XL_SP/d','regular',N'SP/d'),
+('e6dcdadf-20a6-8439-699b-82bca9ea48b4',N'000075_L2_P4_H_SH2_L_28000_EG10XL_SP/d','regular',N'SP/d');

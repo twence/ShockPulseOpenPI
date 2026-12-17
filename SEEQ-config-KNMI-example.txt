@@ -1,0 +1,1153 @@
+KNMI - JVM Agent: HISTORIAN02
+SQL Connector V2
+Max results per request 5
+transforms
+Additional configuration:
+
+{
+    "PreCachingIntervalMinutes": null,
+    "PreCachingEnabled": false,
+    "PreCachingFallbackStartOffsetMinutes": null,
+    "QueryDefinitions": [
+        {
+            "Name": "KNMI-temperatuur",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [T] FROM [KNMI].[dbo].[uurgegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-Temperatuur",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Temperatuur (in graden Celsius) op 1.50 m hoogte tijdens de waarneming",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "° C",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-MinimumTemperatuur",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [T10N] FROM [KNMI].[dbo].[uurgegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-MinimumTemperatuur",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Minimumtemperatuur (in graden Celsius) op 10 cm hoogte in de afgelopen 6 uur",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "° C",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DauwpuntsTemperatuur",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [TD] FROM [KNMI].[dbo].[uurgegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DauwpuntsTemperatuur",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Dauwpuntstemperatuur (in graden Celsius) op 1.50 m hoogte tijdens de waarneming",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "° C",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-Regen",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [R] FROM [KNMI].[dbo].[uurgegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-Regen",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Regen 0=niet voorgekomen; 1=wel voorgekomen in het voorgaande uur en/of tijdens de waarneming",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "Ja/Nee",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-RelatieveVochtigheid",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [U] FROM [KNMI].[dbo].[uurgegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-RelatieveVochtigheid",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Relatieve vochtigheid (in procenten) op 1.50 m hoogte tijdens de waarneming",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "%",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-Luchtdruk",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [P] FROM [KNMI].[dbo].[uurgegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-Luchtdruk",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Luchtdruk (in hPa) herleid naar zeeniveau; tijdens de waarneming",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "hPa",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-UursomNeerslag",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [RH] FROM [KNMI].[dbo].[uurgegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-UursomNeerslag",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Uursom van de neerslag (in mm) (-1 voor <0.05 mm)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "mm",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DuurNeerslag",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [DR] FROM [KNMI].[dbo].[uurgegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DuurNeerslag",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Duur van de neerslag (in uur) per uurvak",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "uur",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DuurZonneschijn",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [SQ] FROM [KNMI].[dbo].[uurgegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DuurZonneschijn",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Duur van de zonneschijn (in uren) per uurvak",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "uur",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DagW-EtmaalgemiddeldeWindsnelheid",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [FG] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DagW-EtmaalgemiddeldeWindsnelheid",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Etmaalgemiddelde windsnelheid (in 1 m/s)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "m/s",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-Dagw-HoogsteUurgemiddeldeWindsnelheid",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [FHX] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-Dagw-HoogsteUurgemiddeldeWindsnelheid",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Hoogste uurgemiddelde windsnelheid (in 1 m/s)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "m/s",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DagW-LaagsteUurgemiddeldeWindsnelheid",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [FHN] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DagW-LaagsteUurgemiddeldeWindsnelheid",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Laagste uurgemiddelde windsnelheid (in m/s)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "m/s",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DagW-HoogsteWindstoot",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [FXX] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DagW-HoogsteWindstoot",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Hoogste windstoot (in m/s)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "m/s",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DagW-EtmaalgemiddeldeTemperatuur",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [TG] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DagW-EtmaalgemiddeldeTemperatuur",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Etmaalgemiddelde temperatuur (in graden Celsius)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "° C",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DagW-MinimumTemperatuur",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [TN] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DagW-MinimumTemperatuur",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Minimum temperatuur (in graden Celsius)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "° C",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DagW-MaximumTemperatuur",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [TX] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DagW-MaximumTemperatuur",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Maximum temperatuur (in graden Celsius)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "° C",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DagW-Zonneschijnduur",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [SQ] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DagW-Zonneschijnduur",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Zonneschijnduur (in uur) berekend uit de globale straling (-1 voor <0.05 uur)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "uur",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DagW--GlobaleStraling",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [Q] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DagW-GlobaleStraling",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Globale straling (in J/cm2)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "J/cm2",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DagW-DuurvandeNeerslag",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [DR] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DagW-DuurvandeNeerslag",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Duur van de neerslag (in uur)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "uur",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-Dagw-EtmaalsomvandeNeerslag",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [RH] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-Dagw-EtmaalsomvandeNeerslag",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Etmaalsom van de neerslag (in mm) (-1 voor <0.05 mm)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "mm",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DagW-HoogsteUursomvandeNeerslag",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [RHX] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DagW-HoogsteUursomvandeNeerslag",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Hoogste uursom van de neerslag (in mm) (-1 voor <0.05 mm)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "mm",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DagW-EtmaalgemiddeldeLuchtdrukZeeniveau",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [PG] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DagW-EtmaalgemiddeldeLuchtdrukZeeniveau",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Etmaalgemiddelde luchtdruk herleid tot zeeniveau (in hPa) berekend uit 24 uurwaarden",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "hPa",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DagW-EtmaalgemiddeldeRelatieveVochtigheid",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [UG] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DagW-EtmaalgemiddeldeRelatieveVochtigheid",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Etmaalgemiddelde relatieve vochtigheid (in procenten)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "%",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DagW-MaximaleRelatieveVochtigheid",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [UX] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DagW-MaximaleRelatieveVochtigheid",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Maximale relatieve vochtigheid (in procenten)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "%",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        },
+        {
+            "Name": "KNMI-DagW-MinimaleRelatieveVochtigheid",
+            "Type": "SIGNAL",
+            "Sql": "SELECT [YYYYMMDD], [UN] FROM [KNMI].[dbo].[daggegevens]",
+            "Enabled": true,
+            "EpochTimeUnits": null,
+            "TestMode": false,
+            "TestQueriesDuringSync": true,
+            "InProgressCapsulesEnabled": false,
+            "Variables": null,
+            "Properties": [
+                {
+                    "Name": "Name",
+                    "Value": "KNMI-DagW-MinimaleRelatieveVochtigheid",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Interpolation Method",
+                    "Value": "linear",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Maximum Interpolation",
+                    "Value": "7day",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Description",
+                    "Value": "Minimale relatieve vochtigheid (in procenten)",
+                    "Sql": null,
+                    "Uom": "string"
+                },
+                {
+                    "Name": "Value Unit Of Measure",
+                    "Value": "%",
+                    "Sql": null,
+                    "Uom": "string"
+                }
+            ],
+            "CapsuleProperties": null,
+            "RecentCapsuleLookaheadSeconds": 0
+        }
+    ],
+    "QueryDefinitionExpansionLimit": 1000000,
+    "Type": "MSSQLSERVER",
+    "Hostname": "SQL2019.twence.local",
+    "Port": 1433,
+    "DatabaseName": "KNMI",
+    "Username": "<SQL_USERNAME>",
+    "Password": "<SQL_PASSWORD>",
+    "InitialSql": null,
+    "TimeZone": "Europe/Amsterdam",
+    "PrintRows": true,
+    "UseWindowsAuth": false,
+    "SqlFetchBatchSize": 100000,
+    "JdbcConnectionStringOverride": null,
+    "JdbcProperties": null,
+    "TrustServerCertificate": true
+}
