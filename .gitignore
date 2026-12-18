@@ -36,3 +36,4 @@ $RECYCLE.BIN/
 .env
 .env.*
 !.env.example
+/output/

@@ -1,5 +1,8 @@
 # Daily pilot only. Export numeric health indicators for the local Zabbix agent.
 $ErrorActionPreference='Stop'
+$ExecutionId=[guid]::NewGuid()
+$component='Daily'
+. "$PSScriptRoot\OpenPiLog.ps1"
 $started=[DateTime]::UtcNow
 $phase='startup'
 $failed=$false
@@ -22,7 +25,7 @@ try {
  Write-Metric expiry ($q.ExecuteScalar())
  $global:LASTEXITCODE=0
  $phase='import'
- & "$PSScriptRoot\Run.ps1" -Daily
+ & "$PSScriptRoot\Run.ps1" -ExecutionId $ExecutionId -Daily
  if ($LASTEXITCODE -ne 0) {throw 'Daily pilot failed'}
  $phase='verification'
  $q.CommandText='SELECT COUNT_BIG(*) FROM openpi.Quarantine WHERE IsPilot=1 AND ResolvedUtc IS NULL'
@@ -54,10 +57,11 @@ HAVING COUNT(*)=2 AND MIN(AcceptedCount)=MAX(AcceptedCount)
  $phase='verified'
 } catch {
  $failed=$true
+ Write-OpenPiEvent ERROR daily_failed @{phase=$phase} $_
 } finally {if ($c) {$c.Dispose()}}
 try {
- $file='daily-'+$started.ToString('yyyyMMddTHHmmssZ')+'-'+[guid]::NewGuid().ToString('N')+'.json'
- $record=[ordered]@{startedUtc=$started.ToString('o');endedUtc=[DateTime]::UtcNow.ToString('o')
+ $file='daily-'+$started.ToString('yyyyMMddTHHmmssZ')+'-'+$ExecutionId.ToString('N')+'.json'
+ $record=[ordered]@{execution=$ExecutionId;startedUtc=$started.ToString('o');endedUtc=[DateTime]::UtcNow.ToString('o')
   server=$env:COMPUTERNAME;identity=[Security.Principal.WindowsIdentity]::GetCurrent().Name
   phase=$phase;success=(!$failed);windows=$summary}
  [IO.File]::WriteAllText((Join-Path $queue $file),($record|ConvertTo-Json -Depth 5))
@@ -73,8 +77,10 @@ try {
  }
 } catch {
  $failed=$true
+ Write-OpenPiEvent ERROR delivery_failed @{} $_
  Write-Metric logError $_.Exception.GetBaseException().HResult
 }
-if ($failed) {Write-Metric result 1;exit 1}
+if ($failed) {Write-Metric result 1;Write-OpenPiEvent CRITICAL failed;exit 1}
 Write-Metric logError 0
 Write-Metric result 0
+Write-OpenPiEvent INFO completed @{verifiedWindows=$summary.Count}

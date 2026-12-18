@@ -5,7 +5,8 @@ IF ISJSON(@body)<>1 OR COALESCE(ISJSON(JSON_QUERY(@body,'$.data')),0)<>1
  THROW 51000,'Invalid data envelope',1;
 IF EXISTS(SELECT 1 FROM OPENJSON(@body,'$.data') WHERE TRY_CONVERT(int,[key]) IS NULL)
  THROW 51006,'Unexpected row key',1;
-IF (SELECT COUNT(*) FROM OPENJSON(@body,'$.data'))>=100000 THROW 51001,'Split pilot interval',1;
+DECLARE @received int=(SELECT COUNT(*) FROM OPENJSON(@body,'$.data'));
+IF @received>=100000 THROW 51001,'Split pilot interval',1;
 IF EXISTS(SELECT 1 FROM OPENJSON(@body,'$.data') WHERE type<>5) THROW 51002,'Invalid row',1;
 DECLARE @now datetime2=SYSUTCDATETIME(), @unit nvarchar(64), @run bigint;
 SELECT @unit=SourceUnit FROM openpi.Channel WHERE OpenPiChannelUuid=@channel;
@@ -36,6 +37,7 @@ SET @run=SCOPE_IDENTITY();
 INSERT openpi.Sample(OpenPiChannelUuid,SampleTimeUtc,SampleValue,SourceUnit,Quality,SourceJson,SourceHash,Occurrence,RunId)
 SELECT @channel,ts,num,@unit,quality,rawrow,digest,seq,@run FROM #batch b WHERE reason IS NULL
 AND NOT EXISTS(SELECT 1 FROM openpi.Sample WITH(UPDLOCK,HOLDLOCK) WHERE OpenPiChannelUuid=@channel AND IsPilot=1 AND SampleTimeUtc=b.ts AND SourceHash=b.digest AND Occurrence=b.seq);
+DECLARE @inserted int=@@ROWCOUNT;
 INSERT openpi.Quarantine(OpenPiChannelUuid,RunId,SampleTimeUtc,Reason,SourceJson,SourceHash,Occurrence)
 SELECT @channel,@run,ts,reason,rawrow,digest,seq FROM #batch b WHERE reason IS NOT NULL
 AND NOT EXISTS(SELECT 1 FROM openpi.Quarantine WITH(UPDLOCK,HOLDLOCK) WHERE OpenPiChannelUuid=@channel AND IsPilot=1 AND SourceHash=b.digest AND Occurrence=b.seq);
@@ -56,4 +58,4 @@ UPDATE openpi.ImportLog SET FinishedUtc=SYSUTCDATETIME(),RunStatus='Verified',
  QuarantineCount=(SELECT COUNT(*) FROM #batch WHERE reason IS NOT NULL) WHERE RunId=@run;
 COMMIT;
 DROP TABLE #batch;
-SELECT RunId,AcceptedCount,QuarantineCount FROM openpi.ImportLog WHERE RunId=@run;
+SELECT @received AS ReceivedCount,@inserted AS InsertedCount,RunId,AcceptedCount,QuarantineCount FROM openpi.ImportLog WHERE RunId=@run;
