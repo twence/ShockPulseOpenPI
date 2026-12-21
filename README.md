@@ -2,9 +2,11 @@
 
 The goal is to retrieve up to ten years of Shock Pulse Generator and boiler process data from OpenPi, then keep the selected destination current. Explosion Power confirms that OpenPi hosts plant-specific boiler evaluations behind dedicated logins. [OpenPi](https://openpi.com/) · [Explosion Power](https://www.explosionpower.ch/en/boiler-process-improvement/)
 
-## Daily pilot monitoring
+## Seeq publication and daily monitoring
 
-SQL2022 runs ShockPulseOpenPI-DailyPilot at 05:15 local time. Each run queues a JSON summary and delivers it to `\\twence.local\LOG\ShockPulseOpenPI`. See [daily logs, recovery and DST validation](OPERATIONS.md#daily-pilot-logs-and-recovery) for permissions, test results and outstanding checks. The pilot remains isolated from Seeq.
+The [Seeq Workbench analysis](https://twence.seeq.site/workbook/0F1FD286-C32E-7530-9528-721B0DEC0E39/worksheet/0F1FD286-C495-7360-ACA0-CCF462128F5A) opens on January 2024. All 20 inventory signals were present after reload on 21 December 2026. Process validation is pending. See the [Dutch validation email](SEEQ-validation-nl.md).
+
+SQL2022 runs ShockPulseOpenPI-DailyPilot at 05:15 local time. After staging and replay verification, Daily.ps1 calls [openpi.PublishVerified](006-publish.sql) to publish approved copies to Seeq. Each run queues a JSON summary and delivers it to `\\twence.local\LOG\ShockPulseOpenPI`. See [task operations](OPERATIONS.md) for recovery and outstanding checks.
 
 ## Verified tenant access
 
@@ -123,4 +125,4 @@ SQL Server 2022 Standard is suitable at this scale. Allow roughly 65–165 MB fo
 4. Persist completed ranges per series after confirmed destination writes. Make retries safe by using stable source IDs and verifying the destination's duplicate and correction behavior. Reconcile sample counts, oldest and newest timestamps, and representative values against destination read-back. Record gaps and their cause where known.
 5. Capture a cutover time for the historical run. For daily sync, start seven days before the last verified range end and read through a fixed UTC cutoff. Simon suggested a week of overlap for late arrivals and corrections. Reconcile changed and repeated rows before advancing the checkpoint. Test a retry and a correction on a dedicated test tag or dataset before scaling. Check older ranges periodically for manual SP/d updates and corrections outside the overlap.
 
-The read pilot reconciled counts across all 20 channels. Validate future-dated samples and stale daily series before the destination load.
+Seeq publication is active. Future-dated samples remain quarantined. Review stale daily series separately. The GE Historian load remains pending.

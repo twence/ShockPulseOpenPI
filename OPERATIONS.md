@@ -28,7 +28,17 @@ SQL2022 runs the scripts in C:\ProgramData\ShockPulseOpenPI. Administrators and 
 - Run.ps1 -FutureAudit requests points from the audit time onward, ignores preceding points, and records future rows separately. The audit log uses an open-ended upper bound represented by 9999-12-31. Those runs are excluded from daily watermarks.
 - Daily.ps1 refreshes all pilot channels from the earliest last verified window end minus seven days. It writes numeric health metrics, a run summary and local diagnostic events. A failed daily run leaves previous verified data intact. Inspect output\state.txt, fix the cause and restart the task. Recheck older history separately for late manual entries.
 - Verify-OpenPiPilot.sql compares annual batch counts against stored rows through the historical cutoff. Investigate differences after late corrections. Matching uses the hash of each original JSON object plus its occurrence number. Corrections can coexist and need review before publishing.
-- Pilot runs leave production checkpoints and Seeq untouched. Do not approve duplicate times or fill missing daily values with zero.
+- Standalone Run.ps1 only stages data. Daily.ps1 also calls openpi.PublishVerified (installed by 006-publish.sql in ShockPulseOpenPI). The publisher checks all staged history, including manual imports. Incomplete replay pairs block publication. Production runs record changed rows and leave SyncState untouched. Never fill gaps with zero.
+
+## Seeq publication
+
+Run 006-publish.sql in ShockPulseOpenPI with a client that supports GO after installing the schema and audit migration. The existing task identity needs EXECUTE on the procedure. The separately provisioned Seeq database user needs only CONNECT and SELECT on openpi.vSeeqSample. Deploy Daily.ps1 after the procedure. Keep the existing task name and schedule.
+
+On 21 December 2026, 1,026,995 staged rows yielded 1,026,280 published points after excluding 701 redundant copies and quarantining 14 rows. The Seeq login read all 20 channels. A retry as the task database user and a scheduled task run each produced zero changes. The January 2024 UTC interval contained 8,366 points across all 20 channels. These are historical checks, not fixed thresholds for future runs.
+
+The publisher retains the first original when separate runs differ only in created_at and the value, unit and quality match. Same-run duplicates and conflicting points go to production Quarantine as AmbiguousTimestamp. Existing approvals at those channel times are withdrawn. On 21 December 2026 the initial publication excluded 14 rows across six channels at 2023-03-26 01:00 UTC. Keep those originals for vendor review.
+
+Check openpi.Quarantine with IsPilot=0 and ResolvedUtc IS NULL for publication exceptions. The existing quarantine metric covers pilot validation only. The daily JSON publicationChanges counts new approved and quarantined rows together. Publication rolls back on view mismatch. A later log delivery failure can leave a committed publication in place. Retry the task after fixing delivery, or run EXEC openpi.PublishVerified in ShockPulseOpenPI to retry publication alone.
 
 ## 17 December 2026 verification
 

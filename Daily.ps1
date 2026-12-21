@@ -1,4 +1,4 @@
-# Daily pilot only. Export numeric health indicators for the local Zabbix agent.
+# Stage and verify daily samples before publishing to Seeq.
 $ErrorActionPreference='Stop'
 $ExecutionId=[guid]::NewGuid()
 $component='Daily'
@@ -53,6 +53,11 @@ HAVING COUNT(*)=2 AND MIN(AcceptedCount)=MAX(AcceptedCount)
  foreach ($window in ($summary | Group-Object { $_.toUtc })) {
   if ($window.Count -ne 20) {throw 'Incomplete daily run'}
  }
+ $phase='publication'
+ $q.Parameters.Clear()
+ $q.CommandTimeout=600
+ $q.CommandText='EXEC openpi.PublishVerified'
+ $publishedChanges=$q.ExecuteScalar()
  Write-Metric success ([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())
  $phase='verified'
 } catch {
@@ -63,7 +68,7 @@ try {
  $file='daily-'+$started.ToString('yyyyMMddTHHmmssZ')+'-'+$ExecutionId.ToString('N')+'.json'
  $record=[ordered]@{execution=$ExecutionId;startedUtc=$started.ToString('o');endedUtc=[DateTime]::UtcNow.ToString('o')
   server=$env:COMPUTERNAME;identity=[Security.Principal.WindowsIdentity]::GetCurrent().Name
-  phase=$phase;success=(!$failed);windows=$summary}
+  phase=$phase;success=(!$failed);windows=$summary;publicationChanges=$publishedChanges}
  [IO.File]::WriteAllText((Join-Path $queue $file),($record|ConvertTo-Json -Depth 5))
  foreach ($pending in Get-ChildItem -LiteralPath $queue -File -Filter 'daily-*.json') {
   if ($pending.Attributes -band [IO.FileAttributes]::ReparsePoint) {throw 'Invalid queue entry'}
